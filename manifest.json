@@ -12,7 +12,7 @@
   },
   "browser_specific_settings": {
     "gecko": {
-      "id": "tabstack-by-hamidrezaesh",
+      "id": "tabstack-by-hamidrezaesh@someemailservice.com",
       "data_collection_permissions": {
         "required": ["none"]
       }

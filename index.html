@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TabStack</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <h1>TabStack</h1>
+    </header>
+
+    <main id="stacks">
+        <p id="empty-state">No stacks yet.</p>
+    </main>
+
+    <form id="add-stack-form">
+        <input
+            id="stack-name-input"
+            type="text"
+            placeholder="New stack name..."
+            maxlength="40"
+            autocomplete="off"
+            required
+        >
+
+        <button id="add-stack" type="submit" title="Create stack">+</button>
+    </form>
+
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,237 @@
+:root {
+    --bg: #111318;
+    --surface: #191c23;
+    --surface-hover: #20242d;
+    --border: #2a2e38;
+    --text: #e8eaf0;
+    --muted: #9298a7;
+    --accent: #8b5cf6;
+    --accent-hover: #9d74fa;
+    --danger: #ef6464;
+}
+
+body {
+    width: 340px;
+    min-height: 160px;
+    max-height: 580px;
+    margin: 0;
+    padding: 16px;
+    overflow: hidden;
+
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 13px;
+}
+
+.header {
+    margin-bottom: 16px;
+}
+
+.header h1 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.subtitle {
+    display: block;
+    margin-top: 3px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* Scrollable stack collection */
+#stacks {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    max-height: 390px;
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    padding: 4px 6px 8px 2px;
+
+    scrollbar-width: thin;
+    scrollbar-color: #353a46 transparent;
+}
+
+#stacks::-webkit-scrollbar {
+    width: 6px;
+}
+
+#stacks::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+#stacks::-webkit-scrollbar-thumb {
+    background: #353a46;
+    border-radius: 6px;
+}
+
+#stacks::-webkit-scrollbar-thumb:hover {
+    background: #4a5060;
+}
+
+#empty-state {
+    margin: 8px 0;
+    color: var(--muted);
+    text-align: center;
+}
+
+/* Stack card */
+.stack {
+    flex: 0 0 auto;
+    min-width: 0;
+    padding: 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    transition: background 150ms ease, border-color 150ms ease;
+}
+
+.stack:hover {
+    background: var(--surface-hover);
+    border-color: #383e4b;
+}
+
+.stack-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.stack-name {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.stack-actions {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 5px;
+}
+
+.stack-actions button {
+    padding: 5px 7px;
+    background: #252a34;
+    border: 1px solid #333946;
+    border-radius: 6px;
+    color: var(--muted);
+    font: inherit;
+    font-size: 11px;
+    cursor: pointer;
+    transition: color 150ms ease, background 150ms ease;
+}
+
+.stack-actions button:hover {
+    background: #303644;
+    color: var(--text);
+}
+
+.stack-actions button.delete:hover {
+    color: var(--danger);
+    border-color: #613737;
+}
+
+/* Tab preview expands on hover */
+.stack-tabs {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition: grid-template-rows 180ms ease, opacity 180ms ease;
+}
+
+.stack:hover .stack-tabs {
+    grid-template-rows: 1fr;
+    opacity: 1;
+}
+
+.stack-tabs-inner {
+    min-height: 0;
+    overflow: hidden;
+    padding-top: 0;
+}
+
+.stack:hover .stack-tabs-inner {
+    padding-top: 8px;
+}
+
+.stack-tabs-inner div {
+    overflow: hidden;
+    padding: 4px 0;
+    color: var(--muted);
+    font-size: 11px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.stack-tabs-inner div::before {
+    content: "•";
+    margin-right: 7px;
+    color: var(--accent);
+}
+
+/* Create stack input */
+#add-stack-form {
+    display: flex;
+    gap: 8px;
+    margin-top: 14px;
+}
+
+#stack-name-input {
+    flex: 1;
+    min-width: 0;
+    padding: 10px 11px;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    outline: none;
+
+    color: var(--text);
+    font: inherit;
+}
+
+#stack-name-input::placeholder {
+    color: #737989;
+}
+
+#stack-name-input:focus {
+    border-color: var(--accent);
+}
+
+#add-stack {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 38px;
+    min-width: 38px;
+    padding: 0;
+
+    background: var(--accent);
+    border: none;
+    border-radius: 8px;
+
+    color: white;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+
+    transition: background 150ms ease;
+}
+
+#add-stack:hover {
+    background: var(--accent-hover);
+}

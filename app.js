@@ -1,4 +1,3 @@
-
 class Tabs {
     async getTabs() {
         const tabs = await browser.tabs.query({});
